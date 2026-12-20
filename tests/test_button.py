@@ -5,10 +5,10 @@ from unittest.mock import AsyncMock
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.concept2_logbook.api import Concept2ApiClient
-from custom_components.concept2_logbook.button import Concept2SyncButton
-from custom_components.concept2_logbook.const import DOMAIN
-from custom_components.concept2_logbook.coordinator import Concept2Coordinator
+from custom_components.concept2_workouts.api import Concept2ApiClient
+from custom_components.concept2_workouts.button import Concept2SyncButton
+from custom_components.concept2_workouts.const import DOMAIN
+from custom_components.concept2_workouts.coordinator import Concept2Coordinator
 
 
 async def test_sync_button_press_requests_coordinator_refresh(hass):

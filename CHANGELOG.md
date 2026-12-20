@@ -7,6 +7,17 @@ All notable changes to this project are in this file. The format follows
 
 Nothing yet.
 
+## [2.0.0] - 2026-12-20
+
+### Changed
+
+- **Breaking:** the domain is now `concept2_workouts`, and the name is
+  "Concept2 Workouts". A different integration in the HACS default store uses the domain
+  `concept2_logbook`. One Home Assistant instance cannot have both.
+- Set up the integration again after the update. See "Upgrade from version 1" in the
+  [README](README.md#upgrade-from-version-1).
+- The device name, the default entity IDs and the event `concept2_new_result` are the same.
+
 ## [1.0.3] - 2026-11-15
 
 ### Changed

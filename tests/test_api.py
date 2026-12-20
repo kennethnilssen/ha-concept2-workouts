@@ -7,13 +7,13 @@ run in automated tests, per constraint C2.
 import pytest
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from custom_components.concept2_logbook.api import (
+from custom_components.concept2_workouts.api import (
     Concept2ApiClient,
     Concept2ApiError,
     Concept2AuthError,
     Concept2RateLimitedError,
 )
-from custom_components.concept2_logbook.const import API_BASE_URL
+from custom_components.concept2_workouts.const import API_BASE_URL
 
 
 def _client(hass, token: str | None = "test-access-token") -> Concept2ApiClient:

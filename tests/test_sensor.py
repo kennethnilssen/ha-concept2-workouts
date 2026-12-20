@@ -4,8 +4,8 @@ from datetime import datetime
 
 from homeassistant.util import dt as dt_util
 
-from custom_components.concept2_logbook.coordinator import Concept2Data
-from custom_components.concept2_logbook.sensor import _last_synced_at
+from custom_components.concept2_workouts.coordinator import Concept2Data
+from custom_components.concept2_workouts.sensor import _last_synced_at
 
 
 def test_last_synced_at_returns_none_when_not_set():

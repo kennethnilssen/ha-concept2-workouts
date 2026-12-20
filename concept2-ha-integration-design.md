@@ -3,10 +3,10 @@ owner: kennethnilssen
 last-verified: 2026-11-15
 ---
 
-# Concept2 Logbook — design
+# Concept2 Workouts — design
 
-**Integration domain:** `concept2_logbook`
-**Display name:** Concept2 Logbook
+**Integration domain:** `concept2_workouts`
+**Display name:** Concept2 Workouts
 **Tagline:** This integration connects Concept2 Logbook to Home Assistant over API using the official Concept2 API protocol.
 
 This document describes the scope, the design and the test status of the integration.
@@ -103,7 +103,7 @@ the unique identifier of the config entry.
 
 ### 4.4 Files
 
-The code is in `custom_components/concept2_logbook/`. `api.py` is the API client,
+The code is in `custom_components/concept2_workouts/`. `api.py` is the API client,
 `coordinator.py` holds the poll and the store, and `sensor.py`, `binary_sensor.py` and
 `button.py` create the entities. `config_flow.py` holds the setup, the reauthentication
 and the options. `diagnostics.py` redacts the export. The tests are in `tests/`.
@@ -120,8 +120,11 @@ These sections may use longer sentences, because the reasons need them.
 each split are not part of version 1. *Reason:* the list covers what a dashboard and an
 automation need. *Rejected:* more sensors before real use shows what is missing.
 
-**D2. Domain and name.** The domain is `concept2_logbook` and the display name is
-"Concept2 Logbook". *Reason:* the domain matches the display name. *Rejected:* `concept2`.
+**D2. Domain and name.** The domain is `concept2_workouts` and the display name is
+"Concept2 Workouts". The device name stays "Concept2 Logbook", so the default entity IDs
+do not change. *Reason:* `ChaoticOrb/ha-c2-stats` in the HACS default store uses the first
+domain, `concept2_logbook`, and one instance cannot have both. *Rejected:* to keep
+`concept2_logbook`, and `concept2`.
 
 **D3. Licence.** The licence is MIT. *Reason:* MIT is permissive. *Rejected:* Apache-2.0.
 
@@ -201,6 +204,7 @@ These items are not decided.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-20 | The decision D2: the domain is `concept2_workouts` from version 2.0.0. |
 | 2026-11-15 | The story is in `docs/STORY.md`. Open item 2 notes that the brand icon exists. |
 | 2026-11-15 | The icon in `brand/` is the final icon. The sources are in `assets/logo/`. |
 | 2026-11-15 | Rewritten after `docs/WRITING-STANDARD.md`. The gate model and the old test lists are removed. The decisions D1 to D11 have reasons and rejected options. The text is compared with the code. |

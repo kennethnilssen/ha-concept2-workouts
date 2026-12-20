@@ -1,6 +1,6 @@
 {
-  "domain": "concept2_logbook",
-  "name": "Concept2 Logbook",
+  "domain": "concept2_workouts",
+  "name": "Concept2 Workouts",
   "codeowners": ["@kennethnilssen"],
   "config_flow": true,
   "documentation": "https://github.com/kennethnilssen/hacs-concept2-logbook",
@@ -8,5 +8,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/kennethnilssen/hacs-concept2-logbook/issues",
   "requirements": [],
-  "version": "1.0.3"
+  "version": "2.0.0"
 }

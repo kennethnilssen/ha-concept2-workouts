@@ -35,7 +35,7 @@ These commands are the same as in CI. All three must pass before you push.
 
 ```bash
 source .venv/bin/activate
-pytest tests --cov=custom_components.concept2_logbook
+pytest tests --cov=custom_components.concept2_workouts
 ruff check custom_components tests
 ruff format --check custom_components tests
 ```
@@ -69,7 +69,7 @@ flowchart TD
     R --> L([Check that the release is the latest])
 ```
 
-1. Set `version` in `custom_components/concept2_logbook/manifest.json`.
+1. Set `version` in `custom_components/concept2_workouts/manifest.json`.
 2. Add an entry under a new version heading in `CHANGELOG.md`, below `[Unreleased]`.
 3. Run the checks.
 4. Commit and push to `main`.
