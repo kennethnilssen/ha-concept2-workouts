@@ -9,15 +9,15 @@ from homeassistant.helpers.update_coordinator import UpdateFailed
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.concept2_logbook.api import Concept2ApiClient
-from custom_components.concept2_logbook.const import (
+from custom_components.concept2_workouts.api import Concept2ApiClient
+from custom_components.concept2_workouts.const import (
     API_BASE_URL,
     CONF_SCAN_INTERVAL_MINUTES,
     DEFAULT_SCAN_INTERVAL_MINUTES,
     DOMAIN,
     EVENT_NEW_RESULT,
 )
-from custom_components.concept2_logbook.coordinator import Concept2Coordinator
+from custom_components.concept2_workouts.coordinator import Concept2Coordinator
 
 
 def _mock_challenges(aioclient_mock) -> None:

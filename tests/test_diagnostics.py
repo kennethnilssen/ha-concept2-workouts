@@ -1,6 +1,6 @@
 """Tests for diagnostics redaction (OWASP A09)."""
 
-from custom_components.concept2_logbook.diagnostics import (
+from custom_components.concept2_workouts.diagnostics import (
     async_get_config_entry_diagnostics,
 )
 from tests.test_init import _setup_entry

@@ -6,12 +6,12 @@ Tests the actual setup path (unload and reload with no orphaned listeners).
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.concept2_logbook.const import (
+from custom_components.concept2_workouts.const import (
     API_BASE_URL,
     CONF_SCAN_INTERVAL_MINUTES,
     DOMAIN,
 )
-from custom_components.concept2_logbook.sensor import SENSOR_DESCRIPTIONS
+from custom_components.concept2_workouts.sensor import SENSOR_DESCRIPTIONS
 
 
 def _mock_results_and_challenges(

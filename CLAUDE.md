@@ -62,7 +62,7 @@ of implementing it.
 
 ## Technical conventions
 
-- Domain: `concept2_logbook`. Display name: "Concept2 Logbook". License: MIT.
+- Domain: `concept2_workouts`. Display name: "Concept2 Workouts". License: MIT.
 - Tagline (manifest/README): "This integration connects Concept2 Logbook to Home
   Assistant over API using the official Concept2 API protocol."
 - Repo visibility: public since 2026-07-05 (see design doc D4 for why the

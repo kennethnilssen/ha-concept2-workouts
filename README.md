@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="custom_components/concept2_logbook/brand/icon.png" width="96" height="96" alt="Concept2 Logbook icon">
+  <img src="custom_components/concept2_workouts/brand/icon.png" width="96" height="96" alt="Concept2 Workouts icon">
 </p>
 
-# Concept2 Logbook — Home Assistant Integration
+# Concept2 Workouts — Home Assistant Integration
 
 Connects your [Concept2 Logbook](https://log.concept2.com) account to [Home Assistant](https://www.home-assistant.io)
 over the official Concept2 API, and exposes your workout results as sensors and an
@@ -105,12 +105,12 @@ The integration is not in the HACS default store. Add it as a custom repository.
 2. Select **⋮ → Custom repositories**.
 3. Enter `https://github.com/kennethnilssen/hacs-concept2-logbook` and select the
    category **Integration**.
-4. Find **Concept2 Logbook** in HACS and select **Download**.
+4. Find **Concept2 Workouts** in HACS and select **Download**.
 5. Restart Home Assistant.
 6. Select the button below, or go to **Settings → Devices & Services → Add Integration**
-   and select **Concept2 Logbook**.
+   and select **Concept2 Workouts**.
 
-   [![Open your Home Assistant instance and start setting up the integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=concept2_logbook)
+   [![Open your Home Assistant instance and start setting up the integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=concept2_workouts)
 
    The button works only after step 5, because the integration must be installed first.
    It works with the manual installation too and does not need HACS.
@@ -121,9 +121,23 @@ The integration is not in the HACS default store. Add it as a custom repository.
 
 Expected result: the device **Concept2 Logbook** appears with its sensors.
 
+### Upgrade from version 1
+
+Version 2.0.0 has a new domain, `concept2_workouts`. Home Assistant cannot move the
+configuration from the old domain. Set up the integration again.
+
+1. Go to **Settings → Devices & Services → Concept2 Logbook** and delete the entry.
+2. In HACS, remove the old version of the integration.
+3. Restart Home Assistant.
+4. Do the steps in [Installation](#installation). Choose to sync the full history.
+
+Expected result: the sensors have the same default entity IDs as before, for example
+`sensor.concept2_logbook_meters_lifetime`. If you changed an entity ID, change it again.
+The event name `concept2_new_result` is the same.
+
 ### Manual installation
 
-1. Copy `custom_components/concept2_logbook` to the `custom_components/` folder in
+1. Copy `custom_components/concept2_workouts` to the `custom_components/` folder in
    your Home Assistant configuration.
 2. Restart Home Assistant.
 3. Continue from step 6 above.
@@ -140,7 +154,7 @@ continue.
 
 | Problem | Cause | Action |
 | --- | --- | --- |
-| HACS does not show a new version | HACS keeps old data for the repository | Select **HACS → Concept2 Logbook → ⋮ → Redownload**. |
+| HACS does not show a new version | HACS keeps old data for the repository | Select **HACS → Concept2 Workouts → ⋮ → Redownload**. |
 | Home Assistant asks for a new token | The token is revoked or invalid | Create a new token and paste it. |
 | "Current challenge" is "unknown" | Concept2 has no active challenge | None. |
 | A new result does not appear | The next poll is not yet done | Press **Sync now**. |
