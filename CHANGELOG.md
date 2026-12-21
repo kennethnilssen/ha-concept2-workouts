@@ -12,6 +12,8 @@ All notable changes to this project are in this file. The format follows
   address.
 - The tests pin `habluetooth` to 9.0.0. Version 10 removed a function that the Home Assistant
   test plugin uses, so every test failed.
+- `docs/example-dashboard.yaml` is now a sections view with short tile names, so no name
+  is cut off. It adds the habit, last workout and sync sections, and a new screenshot.
 
 ## [2.0.0] - 2026-12-20
 
