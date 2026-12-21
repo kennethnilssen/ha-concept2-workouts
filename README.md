@@ -63,23 +63,23 @@ The picture shows the device page of the integration in Home Assistant, with the
 ## Options
 
 To change the polling interval, go to **Settings → Devices & Services → Concept2
-Logbook → Configure**. The minimum is 10 minutes. The limit protects the Concept2 API.
+Workouts → Configure**. The minimum is 10 minutes. The limit protects the Concept2 API.
 
 ## Dashboard
 
 [`docs/example-dashboard.yaml`](docs/example-dashboard.yaml) is an example dashboard.
-It shows totals, the last workout, challenges and the sync controls.
-It uses only standard Home Assistant cards.
+It shows totals, habit, the last workout, challenges and the sync controls.
+It uses only standard Home Assistant cards and needs Home Assistant 2025.1 or later.
 It does not copy the live display of the PM5, because the data is not live.
 
 1. In a dashboard, select **⋮ → Edit Dashboard → ⋮ → Raw configuration editor**.
-2. Paste the file as a new view and select **Save**.
+2. Paste the file as a new item in `views:` and select **Save**.
 
 Expected result: the dashboard shows the sensors with real values.
 
 The picture shows the example dashboard in Home Assistant.
 
-<img src="docs/screenshots/dashboard-concept2-logbook-400w.png" width="400" alt="Home Assistant dashboard with the title Concept2 Logbook. An intro card, four tiles named Lifetime, This week, Streak and Done today, and cards named Last workout, Totals and Challenges, and two tiles named Last synced and Sync now.">
+<img src="docs/screenshots/dashboard-concept2-workouts.png" width="400" alt="Home Assistant dashboard in dark mode with the title Concept2 Workouts. Sections named Totals, Habit, Last workout, Challenges and Sync. Totals has tiles for today, this week, this month, this season and lifetime meters. Last workout shows 5 008 m in 28:16.2 at 2:49.3 per 500 m, with heart rate, stroke rate, calories and drag factor.">
 
 ## What it does not do
 

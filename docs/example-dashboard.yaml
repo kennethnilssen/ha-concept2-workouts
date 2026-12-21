@@ -1,91 +1,184 @@
-# Example Lovelace dashboard for Concept2 Logbook.
+# Example dashboard view for Concept2 Workouts.
 #
-# Not a live monitor - deliberately doesn't mimic the PM5's real-time
-# display, since this integration polls Concept2 every 15 minutes rather
-# than streaming live stroke data. This is a summary view of synced
-# results, and says so at the top.
+# This is a summary of synced results, not a live monitor. The integration polls
+# Concept2 every 15 minutes, so the view does not copy the live display of the PM5.
 #
 # To use: any dashboard -> (three dots) Edit Dashboard -> (three dots)
-# Raw configuration editor -> paste this as a new view, or just the
-# `cards:` list into an existing view.
+# Raw configuration editor -> paste this as a new item in `views:`.
 #
-# Uses only stock Home Assistant card types (tile, grid, markdown,
-# entities, horizontal-stack) - no extra HACS frontend cards required.
+# Uses only standard Home Assistant cards (sections view, heading, tile, markdown).
+# The view header and the heading cards need Home Assistant 2025.1 or later.
+#
+# The entity IDs below are the defaults. If you renamed an entity, change it here too.
 
-title: Concept2 Logbook
-path: concept2-logbook
+title: Concept2 Workouts
+path: concept2-workouts
 icon: mdi:rowing
-cards:
-  - type: markdown
-    content: >
-      ## Concept2 Logbook
-
-      Synced from Concept2 every 15 minutes - a summary of your logged
-      results, not a live feed from the PM5 monitor.
-
+type: sections
+max_columns: 3
+header:
+  layout: start
+  card:
+    type: markdown
+    text_only: true
+    content: |-
+      # Concept2 Workouts
+      Your results from Concept2 Logbook, synced every 15 minutes. Not a live feed from the PM5.
+sections:
   - type: grid
-    columns: 2
-    square: false
     cards:
+      - type: heading
+        heading: Totals
+        icon: mdi:sigma
+      - type: tile
+        entity: sensor.concept2_logbook_meters_today
+        name: Today
+        icon: mdi:calendar-today
+        color: teal
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.concept2_logbook_meters_this_week
+        name: This week
+        icon: mdi:calendar-week
+        color: teal
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.concept2_logbook_meters_this_month
+        name: This month
+        icon: mdi:calendar-month
+        color: teal
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.concept2_logbook_meters_this_season
+        name: This season
+        icon: mdi:calendar-range
+        color: teal
+        grid_options: {columns: 6}
       - type: tile
         entity: sensor.concept2_logbook_meters_lifetime
         name: Lifetime
         icon: mdi:infinity
         color: blue
+        grid_options: {columns: 12}
+
+  - type: grid
+    cards:
+      - type: heading
+        heading: Habit
+        icon: mdi:fire
       - type: tile
-        entity: sensor.concept2_logbook_meters_this_week
-        name: This week
-        icon: mdi:calendar-week
+        entity: binary_sensor.concept2_logbook_workout_done_today
+        name: Done today
+        icon: mdi:check-circle
         color: green
+        grid_options: {columns: 6}
       - type: tile
         entity: sensor.concept2_logbook_workout_streak
         name: Streak
         icon: mdi:fire
         color: orange
+        grid_options: {columns: 6}
       - type: tile
-        entity: binary_sensor.concept2_logbook_workout_done_today
-        name: Done today
-        icon: mdi:check-circle
+        entity: sensor.concept2_logbook_workouts_this_week
+        name: Week workouts
+        icon: mdi:rowing
+        color: amber
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.concept2_logbook_workouts_this_month
+        name: Month workouts
+        icon: mdi:rowing
+        color: amber
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.concept2_logbook_calories_this_month
+        name: Calories this month
+        icon: mdi:food-apple
+        color: deep-orange
+        grid_options: {columns: 12}
 
-  - type: markdown
-    title: Last workout
-    content: >
-      {% set dist = states('sensor.concept2_logbook_last_workout_distance') %}
-      {% set t = states('sensor.concept2_logbook_last_workout_time') | float(0) %}
-      {% set pace = states('sensor.concept2_logbook_last_workout_average_pace') | float(0) %}
-      {% set hr = states('sensor.concept2_logbook_last_workout_average_heart_rate') %}
-      {% set date = states('sensor.concept2_logbook_last_workout_date') %}
-
-      **{{ dist }} m** in **{{ (t // 60) | int }}:{{ '%02d' % (t % 60) }}**
-      ({{ (pace // 60) | int }}:{{ '%02d' % (pace % 60) }} /500m average pace),
-      {{ hr }} bpm average heart rate.
-
-      {% if date not in ['unknown', 'unavailable', 'none', none] %}
-      {{ as_timestamp(date) | timestamp_custom('%A %d %B, %H:%M') }}
-      {% endif %}
-
-  - type: entities
-    title: Totals
-    entities:
-      - entity: sensor.concept2_logbook_meters_this_month
-      - entity: sensor.concept2_logbook_meters_this_season
-      - entity: sensor.concept2_logbook_workouts_this_week
-      - entity: sensor.concept2_logbook_workouts_this_month
-      - entity: sensor.concept2_logbook_calories_this_month
-
-  - type: entities
-    title: Challenges
-    entities:
-      - entity: sensor.concept2_logbook_current_challenge
-      - entity: sensor.concept2_logbook_upcoming_challenge
-
-  - type: horizontal-stack
+  - type: grid
     cards:
+      - type: heading
+        heading: Last workout
+        icon: mdi:history
+        badges:
+          - type: entity
+            entity: sensor.concept2_logbook_last_workout_date
+            show_state: true
+            show_icon: true
+            icon: mdi:calendar-clock
+      - type: markdown
+        content: >-
+          {% set dist = states('sensor.concept2_logbook_last_workout_distance') %}
+          {% set t = states('sensor.concept2_logbook_last_workout_time') | float(0) %}
+          {% set pace = states('sensor.concept2_logbook_last_workout_average_pace') | float(0) %}
+          {% if dist in ['unknown', 'unavailable'] %}No workout yet.{% else %}## {{ '{:,}'.format(dist | int).replace(',', ' ') }} m
+
+          **{{ (t // 60) | int }}:{{ '%04.1f' % (t % 60) }}** total ·
+          **{{ (pace // 60) | int }}:{{ '%04.1f' % (pace % 60) }}** /500 m{% endif %}
+      - type: tile
+        entity: sensor.concept2_logbook_last_workout_average_heart_rate
+        name: Heart rate
+        icon: mdi:heart-pulse
+        color: red
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.concept2_logbook_last_workout_stroke_rate
+        name: Stroke rate
+        icon: mdi:metronome
+        color: purple
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.concept2_logbook_last_workout_calories
+        name: Calories
+        icon: mdi:food-apple
+        color: deep-orange
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.concept2_logbook_last_workout_drag_factor
+        name: Drag factor
+        icon: mdi:fan
+        color: blue-grey
+        grid_options: {columns: 6}
+
+  - type: grid
+    cards:
+      - type: heading
+        heading: Challenges
+        icon: mdi:trophy
+      - type: tile
+        entity: sensor.concept2_logbook_current_challenge
+        name: Current
+        icon: mdi:trophy
+        color: amber
+        grid_options: {columns: 12}
+      - type: tile
+        entity: sensor.concept2_logbook_upcoming_challenge
+        name: Upcoming
+        icon: mdi:trophy-outline
+        color: grey
+        grid_options: {columns: 12}
+
+  - type: grid
+    cards:
+      - type: heading
+        heading: Sync
+        icon: mdi:sync
       - type: tile
         entity: sensor.concept2_logbook_last_synced
         name: Last synced
         icon: mdi:sync
+        grid_options: {columns: 6}
       - type: tile
         entity: button.concept2_logbook_sync_now
         name: Sync now
         icon: mdi:sync-circle
+        color: blue
+        hide_state: true
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.concept2_logbook_sync_now
+        grid_options: {columns: 6}
