@@ -10,6 +10,8 @@ All notable changes to this project are in this file. The format follows
 - The GitHub repository is now `kennethnilssen/ha-concept2-workouts`. The HACS default
   store does not accept repository names that contain "HACS". GitHub redirects the old
   address.
+- The tests pin `habluetooth` to 9.0.0. Version 10 removed a function that the Home Assistant
+  test plugin uses, so every test failed.
 
 ## [2.0.0] - 2026-12-20
 
