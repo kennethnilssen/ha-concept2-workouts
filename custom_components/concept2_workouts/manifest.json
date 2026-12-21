@@ -3,10 +3,10 @@
   "name": "Concept2 Workouts",
   "codeowners": ["@kennethnilssen"],
   "config_flow": true,
-  "documentation": "https://github.com/kennethnilssen/hacs-concept2-logbook",
+  "documentation": "https://github.com/kennethnilssen/ha-concept2-workouts",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/kennethnilssen/hacs-concept2-logbook/issues",
+  "issue_tracker": "https://github.com/kennethnilssen/ha-concept2-workouts/issues",
   "requirements": [],
   "version": "2.0.0"
 }

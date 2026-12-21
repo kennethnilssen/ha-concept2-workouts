@@ -5,7 +5,11 @@ All notable changes to this project are in this file. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- The GitHub repository is now `kennethnilssen/ha-concept2-workouts`. The HACS default
+  store does not accept repository names that contain "HACS". GitHub redirects the old
+  address.
 
 ## [2.0.0] - 2026-12-20
 

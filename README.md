@@ -11,10 +11,10 @@ automation event. Read-only — it never writes anything back to your Concept2 a
 To install it, add this repository to HACS as a custom repository and paste a
 personal access token from your Concept2 profile. See [Installation](#installation).
 
-[![Test](https://github.com/kennethnilssen/hacs-concept2-logbook/actions/workflows/test.yml/badge.svg)](https://github.com/kennethnilssen/hacs-concept2-logbook/actions/workflows/test.yml)
-[![Lint](https://github.com/kennethnilssen/hacs-concept2-logbook/actions/workflows/lint.yml/badge.svg)](https://github.com/kennethnilssen/hacs-concept2-logbook/actions/workflows/lint.yml)
-[![Hassfest](https://github.com/kennethnilssen/hacs-concept2-logbook/actions/workflows/hassfest.yml/badge.svg)](https://github.com/kennethnilssen/hacs-concept2-logbook/actions/workflows/hassfest.yml)
-[![HACS validation](https://github.com/kennethnilssen/hacs-concept2-logbook/actions/workflows/hacs.yml/badge.svg)](https://github.com/kennethnilssen/hacs-concept2-logbook/actions/workflows/hacs.yml)
+[![Test](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/test.yml/badge.svg)](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/test.yml)
+[![Lint](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/lint.yml/badge.svg)](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/lint.yml)
+[![Hassfest](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/hassfest.yml/badge.svg)](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/hassfest.yml)
+[![HACS validation](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/hacs.yml/badge.svg)](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/hacs.yml)
 
 > [!NOTE]
 > **AI-written.** [Claude Code](https://claude.com/claude-code) wrote this
@@ -103,7 +103,7 @@ The integration is not in the HACS default store. Add it as a custom repository.
 
 1. In Home Assistant, open **HACS**.
 2. Select **⋮ → Custom repositories**.
-3. Enter `https://github.com/kennethnilssen/hacs-concept2-logbook` and select the
+3. Enter `https://github.com/kennethnilssen/ha-concept2-workouts` and select the
    category **Integration**.
 4. Find **Concept2 Workouts** in HACS and select **Download**.
 5. Restart Home Assistant.
