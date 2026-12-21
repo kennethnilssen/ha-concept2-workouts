@@ -76,7 +76,7 @@ flowchart TD
 5. Wait until the five CI checks are green. Do not tag a commit before this.
 
    ```bash
-   gh run list --repo kennethnilssen/hacs-concept2-logbook --limit 6
+   gh run list --repo kennethnilssen/ha-concept2-workouts --limit 6
    ```
 
    Expected result: `Test`, `Lint`, `Hassfest`, `HACS validation` and `CodeQL` show
@@ -92,14 +92,14 @@ flowchart TD
 7. Create the GitHub release. Add `--prerelease` only for a real pre-release.
 
    ```bash
-   gh release create vX.Y.Z --repo kennethnilssen/hacs-concept2-logbook \
+   gh release create vX.Y.Z --repo kennethnilssen/ha-concept2-workouts \
      --title "..." --notes-file <file with the release notes>
    ```
 
 8. Check that the release is the latest.
 
    ```bash
-   gh api repos/kennethnilssen/hacs-concept2-logbook/releases/latest --jq '.tag_name, .prerelease'
+   gh api repos/kennethnilssen/ha-concept2-workouts/releases/latest --jq '.tag_name, .prerelease'
    ```
 
    Expected result: the new tag and `false`.
