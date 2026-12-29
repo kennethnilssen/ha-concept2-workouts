@@ -8,7 +8,7 @@ Connects your [Concept2 Logbook](https://log.concept2.com) account to [Home Assi
 over the official Concept2 API, and exposes your workout results as sensors and an
 automation event. Read-only — it never writes anything back to your Concept2 account.
 
-To install it, search for **Concept2 Workouts** in HACS and paste a personal access
+To install it, search for **Concept2 Workouts** in Marketplace (HACS) and paste a personal access
 token from your Concept2 profile. See [Installation](#installation).
 
 [![Test](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/test.yml/badge.svg)](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/test.yml)
@@ -95,16 +95,18 @@ The picture shows the example dashboard in Home Assistant.
 - A personal access token. Create it at **log.concept2.com → Profile → Edit Profile
   → Applications → Concept2 Logbook API**. The token stays valid until you revoke it
   on the same page. You do not register an app and you do not need a client secret.
-- [HACS](https://hacs.xyz), or the manual installation below.
+- Marketplace (Home Assistant 2026.11 and later) or [HACS](https://hacs.xyz) (earlier
+  versions), or the manual installation below.
 
 ## Installation
 
-1. In Home Assistant, open **HACS**.
+1. In Home Assistant, open **Marketplace**. Before Home Assistant 2026.11 it is called
+   **HACS**.
 2. Search for **Concept2 Workouts** and select **Download**.
 
-   If HACS does not find it, wait a few hours and search again. HACS updates its list
-   of repositories in the background. As a fallback, add it as a custom repository:
-   select **⋮ → Custom repositories**,
+   If the search does not find it, wait a few hours and search again. The list of
+   repositories updates in the background. As a fallback, add it as a custom
+   repository: select **Add from link** (in HACS: **⋮ → Custom repositories**),
    enter `https://github.com/kennethnilssen/ha-concept2-workouts`, select the category
    **Integration**, and search again.
 3. Restart Home Assistant.
@@ -114,7 +116,7 @@ The picture shows the example dashboard in Home Assistant.
    [![Open your Home Assistant instance and start setting up the integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=concept2_workouts)
 
    The button works only after step 3, because the integration must be installed first.
-   It works with the manual installation too and does not need HACS.
+   It works with the manual installation too and does not need Marketplace or HACS.
 5. Paste your personal access token and continue.
 6. Choose whether to sync the full history of your results now.
    If you choose yes, the first setup is slower and the lifetime totals are correct at
@@ -128,7 +130,7 @@ Version 2.0.0 has a new domain, `concept2_workouts`. Home Assistant cannot move 
 configuration from the old domain. Set up the integration again.
 
 1. Go to **Settings → Devices & Services → Concept2 Logbook** and delete the entry.
-2. In HACS, remove the old version of the integration.
+2. In Marketplace (HACS), uninstall the old version of the integration.
 3. Restart Home Assistant.
 4. Do the steps in [Installation](#installation). Choose to sync the full history.
 
@@ -155,7 +157,7 @@ continue.
 
 | Problem | Cause | Action |
 | --- | --- | --- |
-| HACS does not show a new version | HACS keeps old data for the repository | Select **HACS → Concept2 Workouts → ⋮ → Redownload**. |
+| Marketplace does not show a new version | Marketplace keeps old data for the repository | In **Marketplace → Browse**, select **⋮ → Refresh information** on the Concept2 Workouts row. In HACS: **⋮ → Redownload**. |
 | Home Assistant asks for a new token | The token is revoked or invalid | Create a new token and paste it. |
 | "Current challenge" is "unknown" | Concept2 has no active challenge | None. |
 | A new result does not appear | The next poll is not yet done | Press **Sync now**. |

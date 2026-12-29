@@ -9,6 +9,8 @@ All notable changes to this project are in this file. The format follows
 
 - The integration is in the HACS default store (hacs/default#16904). The README,
   the design document and the story say so.
+- The README installation uses the names in Home Assistant Marketplace (2026.11 and
+  later), with the HACS names for earlier versions.
 
 ## [2.0.1] - 2026-12-29
 
