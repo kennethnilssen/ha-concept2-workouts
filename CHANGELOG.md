@@ -11,6 +11,8 @@ All notable changes to this project are in this file. The format follows
   the design document and the story say so.
 - The README installation uses the names in Home Assistant Marketplace (2026.11 and
   later), with the HACS names for earlier versions.
+- Installation step 2 no longer tells you to add a custom repository. The integration
+  is in the catalog. A troubleshooting row covers an old list of repositories.
 
 ## [2.0.1] - 2026-12-29
 
