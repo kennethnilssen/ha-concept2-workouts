@@ -13,6 +13,7 @@ async def test_diagnostics_redacts_tokens_and_identifiers(hass, aioclient_mock):
         results=[
             {
                 "id": 3,
+                "user_id": 2994365,
                 "date": "2026-07-05 08:00:00",
                 "distance": 5000,
                 "type": "rower",
@@ -34,6 +35,9 @@ async def test_diagnostics_redacts_tokens_and_identifiers(hass, aioclient_mock):
     assert diagnostics["entry"]["data"]["access_token"] == "**REDACTED**"
     assert diagnostics["entry"]["unique_id"] == "**REDACTED**"
     assert diagnostics["data"]["last_result"]["comments"] == "**REDACTED**"
+    # The API returns the Concept2 account id in every result (hacs/default#16904).
+    assert diagnostics["data"]["last_result"]["user_id"] == "**REDACTED**"
+    assert "2994365" not in str(diagnostics)
 
     # Everything else useful for support should still be present.
     assert diagnostics["data"]["last_result"]["distance"] == 5000
