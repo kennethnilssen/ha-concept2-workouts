@@ -12,6 +12,10 @@ All notable changes to this project are in this file. The format follows
 - Diagnostics now redact `user_id`. The Concept2 API returns the account id in every
   result, so a diagnostics file attached to a public issue showed it. Found in the
   review of the HACS default store submission (hacs/default#16904).
+- The event `concept2_new_result` no longer contains `user_id`. Home Assistant stores
+  event data in the recorder and shows it in automation traces, which people also
+  attach to issues. Found in our own audit after the review. All other result fields
+  are the same.
 
 ### Changed
 

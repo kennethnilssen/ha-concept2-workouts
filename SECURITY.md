@@ -43,7 +43,7 @@ and before each release. AI assistance does not replace this review.
 | A06 Vulnerable and Outdated Components | Dependency versions are pinned. GitHub vulnerability alerts are on. The minimum Home Assistant version is set in `hacs.json`. |
 | A07 Identification and Authentication Failures | A 401 response raises `ConfigEntryAuthFailed` and starts reauthentication. The user creates the token. Tested with a real revoked token. |
 | A08 Software and Data Integrity | The integration does not download code at runtime. Each release is a tagged GitHub release. |
-| A09 Logging and Monitoring Failures | The logs contain no token and no personal data. The diagnostics redact identifiers. |
+| A09 Logging and Monitoring Failures | The logs contain no token and no personal data. The diagnostics redact identifiers, also `user_id` in each result. The event `concept2_new_result` leaves out `user_id`. |
 | A10 Server-Side Request Forgery | The API base URLs are constants. The integration never fetches a URL from a user. |
 
 The design document gives the reasons for each row.

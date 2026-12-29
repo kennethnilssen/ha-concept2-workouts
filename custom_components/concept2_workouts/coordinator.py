@@ -44,6 +44,9 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
+# Result fields that identify the account. They stay out of concept2_new_result.
+EVENT_EXCLUDED_RESULT_KEYS = frozenset({"user_id"})
+
 # Backoff schedule for HTTP 429/5xx - DataUpdateCoordinator does not provide
 # exponential backoff on its own, so this is implemented
 # here: consecutive failures push _backoff_until further out, and
@@ -383,10 +386,17 @@ class Concept2Coordinator(DataUpdateCoordinator[Concept2Data]):
         ]
         longest_row_this_season = distance >= max(season_distances, default=0)
 
+        # The event data is stored by the recorder and shows in automation traces,
+        # which people attach to public issues. Leave out the Concept2 account id.
+        public_result = {
+            key: value
+            for key, value in result.items()
+            if key not in EVENT_EXCLUDED_RESULT_KEYS
+        }
         self.hass.bus.async_fire(
             EVENT_NEW_RESULT,
             {
-                "result": result,
+                "result": public_result,
                 "milestone_crossed": milestone_crossed,
                 "longest_row_this_season": longest_row_this_season,
             },
