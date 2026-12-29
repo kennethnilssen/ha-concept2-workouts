@@ -5,6 +5,11 @@ All notable changes to this project are in this file. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The integration is in the HACS default store (hacs/default#16904). The README,
+  the design document and the story say so.
+
 ## [2.0.1] - 2026-12-29
 
 ### Security

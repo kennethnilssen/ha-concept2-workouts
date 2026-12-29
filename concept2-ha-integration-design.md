@@ -24,7 +24,6 @@ and challenges from the official Concept2 API and creates sensors and one event.
 - Writing data to Concept2. The integration is read-only.
 - More than one Concept2 account in one config entry. Add one config entry for each
   account.
-- Installation from the HACS default store. See section 7.
 
 ## 2. Constraints
 
@@ -196,14 +195,12 @@ These items are not decided.
 
 1. **The tagline in the README.** The README opening sentence and the tagline above are not
    the same sentence. Decide if the tagline goes into the README.
-2. **The HACS default store.** The integration is a custom repository. The submission to
-   the default store waits. The brand icon exists (version 1.0.3). HACS also needs a full
-   release and a passing HACS action, and the review can take months.
 
 ## 8. Change log
 
 | Date | Change |
 | --- | --- |
+| 2026-12-29 | The integration is in the HACS default store (hacs/default#16904, version 2.0.1). Open item 2 is closed. |
 | 2026-12-20 | The decision D2: the domain is `concept2_workouts` from version 2.0.0. |
 | 2026-11-15 | The story is in `docs/STORY.md`. Open item 2 notes that the brand icon exists. |
 | 2026-11-15 | The icon in `brand/` is the final icon. The sources are in `assets/logo/`. |
