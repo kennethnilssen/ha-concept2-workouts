@@ -103,12 +103,6 @@ The picture shows the example dashboard in Home Assistant.
 1. In Home Assistant, open **Marketplace**. Before Home Assistant 2026.11 it is called
    **HACS**.
 2. Search for **Concept2 Workouts** and select **Download**.
-
-   If the search does not find it, wait a few hours and search again. The list of
-   repositories updates in the background. As a fallback, add it as a custom
-   repository: select **Add from link** (in HACS: **⋮ → Custom repositories**),
-   enter `https://github.com/kennethnilssen/ha-concept2-workouts`, select the category
-   **Integration**, and search again.
 3. Restart Home Assistant.
 4. Select the button below, or go to **Settings → Devices & Services → Add Integration**
    and select **Concept2 Workouts**.
@@ -157,6 +151,7 @@ continue.
 
 | Problem | Cause | Action |
 | --- | --- | --- |
+| Marketplace does not find Concept2 Workouts | Marketplace has an old list of repositories | Wait a few hours and search again. The list updates in the background. |
 | Marketplace does not show a new version | Marketplace keeps old data for the repository | In **Marketplace → Browse**, select **⋮ → Refresh information** on the Concept2 Workouts row. In HACS: **⋮ → Redownload**. |
 | Home Assistant asks for a new token | The token is revoked or invalid | Create a new token and paste it. |
 | "Current challenge" is "unknown" | Concept2 has no active challenge | None. |
