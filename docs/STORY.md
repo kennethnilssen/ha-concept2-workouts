@@ -82,7 +82,7 @@ scene and speaks the distance of my previous result.
 ## Limits and next steps
 
 I tested the integration on one account and one Home Assistant instance. Other people have
-not tested it. It is not in the HACS default store.
+not tested it. It is in the HACS default store since 29 December 2026.
 
 Open items are in section 7 of the design document. Issues are welcome in the
 [issue tracker](../../../issues).

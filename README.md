@@ -102,8 +102,9 @@ The picture shows the example dashboard in Home Assistant.
 1. In Home Assistant, open **HACS**.
 2. Search for **Concept2 Workouts** and select **Download**.
 
-   If HACS does not find it, the integration is not yet in the HACS default store on
-   your version. Add it as a custom repository: select **⋮ → Custom repositories**,
+   If HACS does not find it, wait a few hours and search again. HACS updates its list
+   of repositories in the background. As a fallback, add it as a custom repository:
+   select **⋮ → Custom repositories**,
    enter `https://github.com/kennethnilssen/ha-concept2-workouts`, select the category
    **Integration**, and search again.
 3. Restart Home Assistant.
