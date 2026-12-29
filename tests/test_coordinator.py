@@ -28,6 +28,7 @@ def _mock_challenges(aioclient_mock) -> None:
 def _result(result_id: int, *, date: str, distance: int = 5000) -> dict:
     return {
         "id": result_id,
+        "user_id": 2994365,
         "date": date,
         "distance": distance,
         "type": "rower",
@@ -131,6 +132,9 @@ async def test_incremental_sync_fires_event_for_new_result_only(hass, aioclient_
 
     assert len(events) == 1
     assert events[0].data["result"]["id"] == 2
+    # The account id stays out of the event (recorder, automation traces).
+    assert "user_id" not in events[0].data["result"]
+    assert "2994365" not in str(events[0].data)
     assert data.totals["meters_lifetime"] == 10000
 
 
