@@ -8,8 +8,8 @@ Connects your [Concept2 Logbook](https://log.concept2.com) account to [Home Assi
 over the official Concept2 API, and exposes your workout results as sensors and an
 automation event. Read-only — it never writes anything back to your Concept2 account.
 
-To install it, add this repository to HACS as a custom repository and paste a
-personal access token from your Concept2 profile. See [Installation](#installation).
+To install it, search for **Concept2 Workouts** in HACS and paste a personal access
+token from your Concept2 profile. See [Installation](#installation).
 
 [![Test](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/test.yml/badge.svg)](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/test.yml)
 [![Lint](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/lint.yml/badge.svg)](https://github.com/kennethnilssen/ha-concept2-workouts/actions/workflows/lint.yml)
@@ -22,7 +22,7 @@ personal access token from your Concept2 profile. See [Installation](#installati
 > The tests cover 100% of the lines, and CI is green.
 > The author tested the main functions on one real Home Assistant instance and
 > one real Concept2 account.
-> No other people have tested it yet, and it is not in the HACS default store.
+> No other people have tested it yet.
 > [Open an issue](../../issues) if something stops working. The test details are in
 > [concept2-ha-integration-design.md](concept2-ha-integration-design.md).
 
@@ -99,23 +99,23 @@ The picture shows the example dashboard in Home Assistant.
 
 ## Installation
 
-The integration is not in the HACS default store. Add it as a custom repository.
-
 1. In Home Assistant, open **HACS**.
-2. Select **⋮ → Custom repositories**.
-3. Enter `https://github.com/kennethnilssen/ha-concept2-workouts` and select the
-   category **Integration**.
-4. Find **Concept2 Workouts** in HACS and select **Download**.
-5. Restart Home Assistant.
-6. Select the button below, or go to **Settings → Devices & Services → Add Integration**
+2. Search for **Concept2 Workouts** and select **Download**.
+
+   If HACS does not find it, the integration is not yet in the HACS default store on
+   your version. Add it as a custom repository: select **⋮ → Custom repositories**,
+   enter `https://github.com/kennethnilssen/ha-concept2-workouts`, select the category
+   **Integration**, and search again.
+3. Restart Home Assistant.
+4. Select the button below, or go to **Settings → Devices & Services → Add Integration**
    and select **Concept2 Workouts**.
 
    [![Open your Home Assistant instance and start setting up the integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=concept2_workouts)
 
-   The button works only after step 5, because the integration must be installed first.
+   The button works only after step 3, because the integration must be installed first.
    It works with the manual installation too and does not need HACS.
-7. Paste your personal access token and continue.
-8. Choose whether to sync the full history of your results now.
+5. Paste your personal access token and continue.
+6. Choose whether to sync the full history of your results now.
    If you choose yes, the first setup is slower and the lifetime totals are correct at
    once. If you choose no, the totals start from today.
 

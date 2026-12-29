@@ -5,7 +5,19 @@ All notable changes to this project are in this file. The format follows
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-29
+
+### Security
+
+- Diagnostics now redact `user_id`. The Concept2 API returns the account id in every
+  result, so a diagnostics file attached to a public issue showed it. Found in the
+  review of the HACS default store submission (hacs/default#16904).
+
 ### Changed
+
+- The README installation starts with a search in HACS. Adding a custom repository is
+  now the fallback.
+- `manifest.json` links (`documentation`, `issue_tracker`) use the new repository name.
 
 - The GitHub repository is now `kennethnilssen/ha-concept2-workouts`. The HACS default
   store does not accept repository names that contain "HACS". GitHub redirects the old
